@@ -29,4 +29,24 @@ export class AppComponent implements OnInit{
       this.game = game;
     })
   }
+
+  onGenreChange(event: Event): void {
+    const select = event.target as HTMLSelectElement;
+    const genre = select.value;
+    console.log(genre);
+    this.gameService.getGamebyGenre(genre).subscribe( game => {
+      this.game = game;
+      console.log(game);
+    })
+  }
+
+  onPlatformChange(event: Event): void {
+    const select = event.target as HTMLSelectElement;
+    const platform = select.value;
+    console.log(platform);
+    this.gameService.getGamebyPlatform(platform).subscribe( game => {
+      this.game = game;
+      console.log(game);
+    })
+  }
 }

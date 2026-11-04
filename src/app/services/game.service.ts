@@ -21,6 +21,14 @@ export class GameService {
   getGamebyId(id: number): Observable<Game> {
     return this.http.get<Game>(`${ this.apiUrl}/${id}`);
   }
+
+  getGamebyGenre(genre: String): Observable<Game> {
+    return this.http.get<Game>(`${ this.apiUrl}?genre=${genre}`);
+  }
+
+  getGamebyPlatform(platform: String): Observable<Game> {
+    return this.http.get<Game>(`${ this.apiUrl}?platform=${platform}`);
+  }
 }
 
 

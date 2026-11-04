@@ -2,10 +2,27 @@
 <input type="string" #buscarId />
 
 <button (click)="onBuscarId(buscarId.value)">Buscar</button>
+<select (change)="onGenreChange($event)">
+  <option value="">Todos</option>
+  <option value="RPG">RPG</option>
+  <option value="Action">Action</option>
+  <option value="Strategy">Strategy</option>
+</select>
+<select
+ #platformSelect
+ (change)="onPlatformChange($event)"
+>
+ <option value="">Todas</option>
+ <option value="PC">PC</option>
+ <option value="PlayStation">PlayStation</option>
+ <option value="Xbox">Xbox</option>
+ <option value="Switch">Switch</option>
+</select>
+
 <br><br>
 
- @if (this.game) {
-  {{ this.game | json }}
-}@else {
-  {{this.games | json}}
-}
+  @if (this.game) {
+    {{ this.game | json }}
+  }@else {
+    {{this.games | json}}
+  }
