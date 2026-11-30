@@ -1,28 +1,123 @@
-<span>Buscar por Id: </span>
-<input type="string" #buscarId />
+<main>
+  <h1>Catálogo de videojuegos</h1>
 
-<button (click)="onBuscarId(buscarId.value)">Buscar</button>
-<select (change)="onGenreChange($event)">
-  <option value="">Todos</option>
-  <option value="RPG">RPG</option>
-  <option value="Action">Action</option>
-  <option value="Strategy">Strategy</option>
-</select>
-<select
- #platformSelect
- (change)="onPlatformChange($event)"
->
- <option value="">Todas</option>
- <option value="PC">PC</option>
- <option value="PlayStation">PlayStation</option>
- <option value="Xbox">Xbox</option>
- <option value="Switch">Switch</option>
-</select>
+  <section>
+    <h2>{{ editingId === null ? 'Nuevo videojuego' : 'Editar videojuego #' + editingId }}</h2>
+    <form #form="ngForm" (ngSubmit)="save(form)" novalidate>
+      <fieldset [disabled]="saving">
+        <div class="fields">
+          <label>
+            Título
+            <input name="title" [(ngModel)]="draft.title" #title="ngModel" required minlength="3"
+              [class.invalid]="title.invalid && (title.touched || form.submitted)">
+            @if (title.invalid && (title.touched || form.submitted)) {
+              @if (title.hasError('required')) {
+                <small>Introduce el título.</small>
+              } @else if (title.hasError('minlength')) {
+                <small>El título debe tener al menos 3 caracteres.</small>
+              }
+            }
+          </label>
+          <label>
+            Género
+            <input name="genre" [(ngModel)]="draft.genre" #gameGenre="ngModel" required
+              [class.invalid]="gameGenre.invalid && (gameGenre.touched || form.submitted)">
+            @if (gameGenre.invalid && (gameGenre.touched || form.submitted)) {
+              <small>Introduce el género.</small>
+            }
+          </label>
+          <label>
+            Plataforma
+            <input name="platform" [(ngModel)]="draft.platform" #gamePlatform="ngModel" required
+              [class.invalid]="gamePlatform.invalid && (gamePlatform.touched || form.submitted)">
+            @if (gamePlatform.invalid && (gamePlatform.touched || form.submitted)) {
+              <small>Introduce la plataforma.</small>
+            }
+          </label>
+          <label>
+            Precio (€)
+            <input type="number" step="any" name="price" [(ngModel)]="draft.price" #price="ngModel" required min="0.01"
+              [class.invalid]="price.invalid && (price.touched || form.submitted)">
+            @if (price.invalid && (price.touched || form.submitted)) {
+              @if (price.hasError('required')) {
+                <small>Introduce el precio.</small>
+              } @else if (price.hasError('min')) {
+                <small>El precio mínimo es 0,01 €.</small>
+              }
+            }
+          </label>
+          <label>
+            Stock
+            <input type="number" name="stock" [(ngModel)]="draft.stock" #stock="ngModel" required min="0" pattern="[0-9]+"
+              [class.invalid]="stock.invalid && (stock.touched || form.submitted)">
+            @if (stock.invalid && (stock.touched || form.submitted)) {
+              @if (stock.hasError('required')) {
+                <small>Introduce el stock.</small>
+              } @else if (stock.hasError('min')) {
+                <small>El stock no puede ser negativo.</small>
+              } @else if (stock.hasError('pattern')) {
+                <small>El stock debe ser un número entero.</small>
+              }
+            }
+          </label>
+        </div>
+        <div class="actions">
+          <button type="submit">Guardar</button>
+          <button type="button" (click)="clear(form)">Limpiar</button>
+        </div>
+      </fieldset>
+      @if (saveError) {
+        <p class="error" role="alert">{{ saveError }}</p>
+      }
+    </form>
+  </section>
 
-<br><br>
+  <section>
+    <h2>Videojuegos</h2>
+    <div class="fields">
+      <label>
+        Buscar por ID
+        <input type="number" #idInput (keyup.enter)="searchId = idInput.value">
+      </label>
+      <label>
+        Género
+        <select #genreSelect (change)="genre = genreSelect.value">
+          <option value="">Todos</option>
+          @for (option of genres; track option) {
+            <option [value]="option">{{ option }}</option>
+          }
+        </select>
+      </label>
+      <label>
+        Plataforma
+        <select #platformSelect (change)="platform = platformSelect.value">
+          <option value="">Todas</option>
+          @for (option of ['PC', 'PlayStation', 'Xbox', 'Switch']; track option) {
+            <option [value]="option">{{ option }}</option>
+          }
+        </select>
+      </label>
+    </div>
+    <button type="button" (click)="searchId = idInput.value">Buscar</button>
 
-  @if (this.game) {
-    {{ this.game | json }}
-  }@else {
-    {{this.games | json}}
-  }
+    @if (loadError) {
+      <p class="error" role="alert">{{ loadError }}</p>
+    }
+
+    <ul>
+      @for (game of visibleGames; track game.id) {
+        <li>
+          <div>
+            <strong>#{{ game.id }} {{ game.title }}</strong>
+            <div>{{ game.genre }} · {{ game.platform }} · {{ game.price }} € · Stock: {{ game.stock }}</div>
+          </div>
+          <button type="button" [disabled]="saving" (click)="edit(game, form)">Editar</button>
+        </li>
+      } @empty {
+        @if (!loadError) {
+          <li>No hay videojuegos para mostrar.</li>
+        }
+      }
+    </ul>
+  </section>
+</main>

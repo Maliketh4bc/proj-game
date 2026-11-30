@@ -12,8 +12,6 @@ export class GameService {
 
   private apiUrl = 'http://localhost:3000/games';
 
-  constructor () {}
-
   getGames(): Observable<Game[]> {
     return this.http.get<Game[]>(this.apiUrl);
   }
@@ -22,14 +20,19 @@ export class GameService {
     return this.http.get<Game>(`${ this.apiUrl}/${id}`);
   }
 
-  getGamebyGenre(genre: String): Observable<Game> {
-    return this.http.get<Game>(`${ this.apiUrl}?genre=${genre}`);
+  getGamebyGenre(genre: string): Observable<Game[]> {
+    return this.http.get<Game[]>(this.apiUrl, { params: { genre } });
   }
 
-  getGamebyPlatform(platform: String): Observable<Game> {
-    return this.http.get<Game>(`${ this.apiUrl}?platform=${platform}`);
+  getGamebyPlatform(platform: string): Observable<Game[]> {
+    return this.http.get<Game[]>(this.apiUrl, { params: { platform } });
+  }
+
+  createGame(game: Omit<Game, 'id'>): Observable<Game> {
+    return this.http.post<Game>(this.apiUrl, game);
+  }
+
+  updateGame(game: Game): Observable<Game> {
+    return this.http.put<Game>(`${this.apiUrl}/${game.id}`, game);
   }
 }
-
-
-// Comando para levantar json: npx json-server --watch db.json --port 3000

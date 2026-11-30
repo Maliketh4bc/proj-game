@@ -1,0 +1,81 @@
+main {
+  max-width: 56rem;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+section {
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid #ddd;
+  border-radius: .5rem;
+}
+
+h2 {
+  margin-top: 0;
+}
+
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .75rem;
+}
+
+label {
+  display: grid;
+  align-content: start;
+  gap: .25rem;
+}
+
+input,
+select,
+button {
+  font: inherit;
+  padding: .35rem .5rem;
+  min-width: 0;
+}
+
+button {
+  cursor: pointer;
+}
+
+.actions {
+  display: flex;
+  gap: .5rem;
+}
+
+.actions,
+.fields + button {
+  margin-top: .75rem;
+}
+
+.invalid {
+  border: 2px solid #a21b23;
+}
+
+small,
+.error {
+  color: #a21b23;
+}
+
+ul {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: .6rem 0;
+  border-top: 1px solid #ddd;
+}
