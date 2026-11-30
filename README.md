@@ -14,6 +14,9 @@ Aplicación standalone de Angular 19 y TypeScript para listar, buscar por ID, fi
 - `main` contiene el formulario Template-driven y es la rama destinada a Production.
 - `refactor/reactive-forms` contiene el formulario reactivo y es la rama destinada a Preview.
 
+- [Vercel Production](https://proj-game-vert.vercel.app)
+- [Vercel Preview](https://proj-game-ff0w401np-marcoalvarezarmijo-2062.vercel.app)
+
 Vercel usa la raíz del repositorio, el preset Angular y la salida `dist/proj-game/browser`. El formulario se puede validar sin JSON Server. Para comprobar el guardado y la persistencia, arranca la API en local.
 
 ## Autoevaluación
