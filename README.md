@@ -1,59 +1,24 @@
-# ProjGame
+# Catálogo de videojuegos
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.27.
+Aplicación standalone de Angular 19 y TypeScript para listar, buscar por ID, filtrar por género y plataforma, crear y editar videojuegos. JSON Server 0.17.4 guarda los cambios en `db.json` mediante POST y PUT. El formulario muestra los errores de validación y ofrece un botón para limpiar los campos o cancelar la edición.
 
-## Development server
+## Arranque local
 
-To start a local development server, run:
+1. Instala las dependencias con `npm ci`.
+2. Ejecuta `npm run api` en una terminal para servir los datos en el puerto 3000.
+3. Ejecuta `npm start` en otra terminal y abre <http://localhost:4200>.
+4. Ejecuta `npm run build` para generar la versión de producción.
 
-```bash
-ng serve
-```
+## Ramas y despliegue
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- `main` contiene el formulario Template-driven y es la rama destinada a Production.
+- `refactor/reactive-forms` contiene el formulario reactivo y es la rama destinada a Preview.
 
-## Code scaffolding
+Vercel usa la raíz del repositorio, el preset Angular y la salida `dist/proj-game/browser`. El formulario se puede validar sin JSON Server. Para comprobar el guardado y la persistencia, arranca la API en local.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Autoevaluación
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+1. **Fuente de verdad.** En la versión reactiva, los valores y estados se encuentran en el `FormGroup` y sus `FormControl`, definidos en TypeScript.
+2. **Directivas.** `formControlName` enlaza cada campo con el control del grupo y sincroniza su valor con la vista.
+3. **Estados.** `invalid` indica que falla una validación, `touched` indica que el usuario ha salido del campo y `dirty` indica que el usuario ha cambiado su valor en la interfaz.
+4. **Revisión.** Git conserva las dos versiones, la Pull Request permite revisar sus diferencias y Preview permite probar la migración antes de integrarla en `main`.
