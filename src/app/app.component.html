@@ -3,12 +3,17 @@
 
   <section>
     <h2>{{ editingId === null ? 'Nuevo videojuego' : 'Editar videojuego #' + editingId }}</h2>
-    <form #form="ngForm" (ngSubmit)="save(form)" novalidate>
+    <form [formGroup]="gameForm" #form="ngForm" (ngSubmit)="save(form)" novalidate>
       <fieldset [disabled]="saving">
+        @let title = gameForm.controls.title;
+        @let gameGenre = gameForm.controls.genre;
+        @let gamePlatform = gameForm.controls.platform;
+        @let price = gameForm.controls.price;
+        @let stock = gameForm.controls.stock;
         <div class="fields">
           <label>
             Título
-            <input name="title" [(ngModel)]="draft.title" #title="ngModel" required minlength="3"
+            <input formControlName="title"
               [class.invalid]="title.invalid && (title.touched || form.submitted)">
             @if (title.invalid && (title.touched || form.submitted)) {
               @if (title.hasError('required')) {
@@ -20,7 +25,7 @@
           </label>
           <label>
             Género
-            <input name="genre" [(ngModel)]="draft.genre" #gameGenre="ngModel" required
+            <input formControlName="genre"
               [class.invalid]="gameGenre.invalid && (gameGenre.touched || form.submitted)">
             @if (gameGenre.invalid && (gameGenre.touched || form.submitted)) {
               <small>Introduce el género.</small>
@@ -28,7 +33,7 @@
           </label>
           <label>
             Plataforma
-            <input name="platform" [(ngModel)]="draft.platform" #gamePlatform="ngModel" required
+            <input formControlName="platform"
               [class.invalid]="gamePlatform.invalid && (gamePlatform.touched || form.submitted)">
             @if (gamePlatform.invalid && (gamePlatform.touched || form.submitted)) {
               <small>Introduce la plataforma.</small>
@@ -36,7 +41,7 @@
           </label>
           <label>
             Precio (€)
-            <input type="number" step="any" name="price" [(ngModel)]="draft.price" #price="ngModel" required min="0.01"
+            <input type="number" step="any" formControlName="price"
               [class.invalid]="price.invalid && (price.touched || form.submitted)">
             @if (price.invalid && (price.touched || form.submitted)) {
               @if (price.hasError('required')) {
@@ -48,7 +53,7 @@
           </label>
           <label>
             Stock
-            <input type="number" name="stock" [(ngModel)]="draft.stock" #stock="ngModel" required min="0" pattern="[0-9]+"
+            <input type="number" formControlName="stock"
               [class.invalid]="stock.invalid && (stock.touched || form.submitted)">
             @if (stock.invalid && (stock.touched || form.submitted)) {
               @if (stock.hasError('required')) {

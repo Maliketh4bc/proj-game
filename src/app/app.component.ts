@@ -1,20 +1,28 @@
 import { Component, OnInit, inject } from '@angular/core';
-import { FormsModule, NgForm } from '@angular/forms';
+import { FormControl, FormGroup, FormGroupDirective, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Game } from './models/game';
 import { GameService } from './services/game.service';
 
 @Component({
   selector: 'app-root',
-  imports: [FormsModule],
+  imports: [ReactiveFormsModule],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
 export class AppComponent implements OnInit {
   private readonly gameService = inject(GameService);
-  private readonly defaults = { title: '', genre: '', platform: '', price: 0, stock: 0 };
+  readonly gameForm = new FormGroup({
+    title: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.minLength(3)] }),
+    genre: new FormControl('', { nonNullable: true, validators: Validators.required }),
+    platform: new FormControl('', { nonNullable: true, validators: Validators.required }),
+    price: new FormControl(0, { nonNullable: true, validators: [Validators.required, Validators.min(0.01)] }),
+    stock: new FormControl(0, {
+      nonNullable: true,
+      validators: [Validators.required, Validators.min(0), Validators.pattern(/^\d+$/)]
+    })
+  });
 
   games: Game[] = [];
-  draft = { ...this.defaults };
   editingId: number | null = null;
   saving = false;
   loadError = '';
@@ -43,28 +51,27 @@ export class AppComponent implements OnInit {
     });
   }
 
-  edit(game: Game, form: NgForm): void {
+  edit(game: Game, form: FormGroupDirective): void {
     const { id, ...values } = game;
     this.editingId = id;
     this.saveError = '';
-    this.draft = values;
-    form.resetForm(this.draft);
+    form.resetForm();
+    this.gameForm.patchValue(values);
   }
 
-  clear(form: NgForm): void {
+  clear(form: FormGroupDirective): void {
     this.editingId = null;
     this.saveError = '';
-    this.draft = { ...this.defaults };
-    form.resetForm(this.draft);
+    form.resetForm();
   }
 
-  save(form: NgForm): void {
-    form.form.markAllAsTouched();
-    if (form.invalid || this.saving) {
+  save(form: FormGroupDirective): void {
+    this.gameForm.markAllAsTouched();
+    if (this.gameForm.invalid || this.saving) {
       return;
     }
 
-    const values = { ...this.draft };
+    const values = this.gameForm.getRawValue();
     const request = this.editingId === null
       ? this.gameService.createGame(values)
       : this.gameService.updateGame({ ...values, id: this.editingId });
